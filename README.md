@@ -1,32 +1,28 @@
-# Marauder — Emulador Didáctico
+# Marauder — Emulador Didáctico (Academy)
 
-Emulador y guía educativa del **ESP32 Marauder** (hardware v6.1, firmware de referencia **v1.21.1**). Recorre los menús reales del dispositivo y, al entrar en cada función, **explica qué hace en vez de ejecutarla**. No emite radio, no toca ninguna SD ni hace conexiones de red.
+Guía y emulador educativo del **ESP32 Marauder** (hardware v6.1, firmware de referencia **v1.19.1**). Recorre los menús del dispositivo y aprende qué hace cada función **sin ejecutar ataques**: no emite radio, no toca ninguna SD ni hace conexiones de red.
 
 **Demo en vivo:** https://rogerf5-security.github.io/Marauder-Emulador-Didactico/
 
 ## Qué incluye
 
-Tres vistas en pestañas dentro de `index.html`:
+Un único HTML autónomo (**Marauder Academy**) con barra lateral:
 
-- **▦ Laboratorio** — simulador interactivo con pantalla TFT, consola y escenarios (PMF, GPS, SD).
-- **▸ Navegar firmware** — navegador tipo dispositivo: al seleccionar una función abre su ficha educativa (qué hace · uso en auditoría · mitigación · artefacto en SD · requisitos), sin ejecutar nada.
-- **☰ Guía completa** — tabla de las 81 funciones del firmware con buscador, categorías y filtros por nivel de riesgo.
-
-El árbol de menús y la CLI se reconstruyeron desde el firmware real (`help`/`info`) y la fuente pública [justcallmekoko/ESP32Marauder](https://github.com/justcallmekoko/ESP32Marauder) fijada a v1.21.1.
+- **Laboratorio** — dispositivo simulado con pantalla, consola y escenarios.
+- **Ruta guiada** — recorrido paso a paso por las funciones.
+- **Enciclopedia** — fichas de los temas del firmware.
+- **Cada pantalla** — referencia de las pantallas del menú.
+- **Módulos del código**, **Actualizar firmware**, **Glosario**, **Resolver problemas** y **Fuentes y cobertura**.
 
 ## Uso
 
-Abre el sitio publicado, o clona y sirve la carpeta por HTTP:
+Abre el sitio publicado, o descarga `index.html` y ábrelo con doble clic: es **autónomo** (todo el CSS/JS va embebido, sin dependencias ni CDN), así que funciona sin servidor.
 
-```
-python -m http.server 8777
-```
-
-y abre `http://127.0.0.1:8777/`. Todos los datos (MAC, SSID, claves, coordenadas) son **ficticios** y de laboratorio; sirven para ilustrar mecanismos, no para operar.
+Todos los datos (MAC, SSID, claves, coordenadas) son **ficticios** de laboratorio; ilustran mecanismos, no sirven para operar.
 
 ## Privacidad y seguridad
 
-HTML/CSS/JavaScript local, sin dependencias ni CDN. CSP estricta: `connect-src 'none'` (sin red), `script-src 'self'`, `style-src 'self'`. Contenido orientado a pruebas autorizadas dentro de alcance: observar una red o capturar un handshake no equivale a comprometerla; un puerto abierto no es una vulnerabilidad confirmada.
+HTML/CSS/JavaScript local. CSP estricta sin conexiones de red (`connect-src 'none'`). Contenido orientado a pruebas autorizadas dentro de alcance: observar una red o capturar un handshake no equivale a comprometerla; un puerto abierto no es una vulnerabilidad confirmada.
 
 ## Atribución
 
