@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Laboratorio interactivo del ESP32 Marauder v6.1. Aprende WiFi, Bluetooth y GPS con escenarios simulados.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Marauder Lab — Roger F5</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23121614'/%3E%3Cpath d='M9 29V11l11 12 11-12v18' stroke='%23b4ff54' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="gi.css">
+<script defer src="data.js"></script><script defer src="simulator.js"></script><script defer src="script.js"></script>
+<script defer src="guia_marauder_data.js"></script><script defer src="simulador_marauder_menu.js"></script><script defer src="gi.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#workspace">Ir al laboratorio</a>
+<header class="topbar"><a class="brand" href="#" aria-label="Marauder Lab, inicio"><span class="brand-mark">M</span><span>MARAUDER<span class="brand-lab"> / LAB</span><small>WIRELESS SECURITY PLAYGROUND</small></span></a>
+<nav class="top-nav" aria-label="Navegación principal"><a href="#workspace" class="active">Simulador</a><a href="#configuration">Configuración</a><button id="hardwareOpen">Hardware</button><button id="referenceOpen">Referencias ↗</button></nav><span class="offline"><i></i> ENTORNO SIMULADO</span></header>
+<main>
+<div class="gi-tabs" role="tablist" aria-label="Vistas del laboratorio">
+<button class="gi-tab active" data-tab="lab" type="button">&#9638; Laboratorio <span class="k">sim</span></button>
+<button class="gi-tab" data-tab="nav" type="button">&#9656; Navegar firmware <span class="k">edu</span></button>
+<button class="gi-tab" data-tab="guide" type="button">&#9776; Gu&iacute;a completa <span class="k">81</span></button>
+</div>
+<div id="tab-lab" class="gi-panel-wrap">
+<section class="hero" aria-labelledby="heroTitle"><div><div class="eyebrow"><span class="tiny-cross">+</span> ROGER F5 <span class="slash">/</span> ESP32 MARAUDER V6.1</div><h1 id="heroTitle">Explora la señal.<br><span>Entiende el protocolo.</span></h1><p>Tu laboratorio de bolsillo, en el navegador. Toca la pantalla,<br class="desktop-break"> ejecuta una simulación y descubre qué ocurre bajo el capó.</p></div><div class="hero-stamp"><span class="orbit">◎</span><div>APRENDE. PRUEBA. COMPRENDE.<small>WiFi 2,4 GHz <span>·</span> Bluetooth <span>·</span> GPS</small></div></div></section>
+<div class="setup-callout"><span><strong>¿Primera vez o aparece 0.0.0.0?</strong> Aprende a conectar tu WiFi y preparar los scanners.</span><a href="#configuration">Abrir guía de configuración &rarr;</a></div>
+<section class="workspace" id="workspace" aria-label="Laboratorio del Marauder">
+<aside class="module-panel"><div class="panel-label">01 <span>EXPLORADOR</span><span class="panel-dots">•••</span></div><label class="search-box"><span aria-hidden="true">⌕</span><input id="featureSearch" type="search" placeholder="Buscar función…" aria-label="Buscar función"></label><div id="featureTree" class="feature-tree"></div><a class="setup-inline-link" href="#configuration">Configuración básica</a><div class="module-foot"><span class="chip-outline">ESP32</span><div>Hardware v6.1<small>Referencia: firmware v1.19.1</small></div></div></aside>
+<section class="device-panel" aria-label="Hardware y pantalla táctil simulados">
+<div class="panel-label">02 <span>DISPOSITIVO VIRTUAL</span><span class="live-status" id="deviceStatus">● LISTO</span></div>
+<div class="device-stage"><div class="stage-grid" aria-hidden="true"></div><div class="device-annotation annotation-top">TFT TÁCTIL / 320 × 240</div>
+<div class="pcb" id="board"><i class="screw tl" aria-hidden="true"></i><i class="screw tr" aria-hidden="true"></i><i class="screw bl" aria-hidden="true"></i><i class="screw br" aria-hidden="true"></i>
+<div class="pcb-top"><span>MARAUDER <b>V6.1</b></span><span class="power-indicator"><i id="powerLed"></i> PWR</span></div>
+<div class="screen-bezel"><div class="tft" id="tft" tabindex="0" aria-label="Pantalla TFT simulada. Usa flechas, Enter y Escape."><div class="tft-status"><span>◉ <span id="tftRadio">WiFi</span></span><span id="tftGps">GPS —</span><span id="tftSd">SD ✓</span><span>▰ 100%</span></div><div class="tft-heading"><button id="screenBack" aria-label="Volver en pantalla">‹</button><b id="screenTitle">Main Menu</b><span>SIM</span></div><div id="screenBody" class="screen-body"></div><div class="tft-footer"><span id="tftMode">SELECT AN OPTION</span><span>v1.19.1</span></div></div></div>
+<div class="pcb-bottom"><button class="esp-module" id="chipInfo" aria-label="Conocer el chip ESP32"><span>ESPRESSIF</span><b>ESP32</b><small>WiFi + BT</small></button><span class="trace-decoration" aria-hidden="true"></span><div class="board-controls"><button id="resetButton" aria-label="Reiniciar simulador">RST</button><span class="usb-port" aria-hidden="true"></span><span>USB</span></div><button class="sd-slot" id="sdInfo" aria-label="Conocer la microSD"><span>micro</span><b>SD</b></button></div><span class="pcb-silk">JUSTCALLMEKOKO / EDUCATIONAL MODEL</span>
+</div><div class="device-annotation annotation-bottom"><span>↑ ↓</span> NAVEGAR <span>↵</span> SELECCIONAR <span>ESC</span> VOLVER</div></div>
+<div class="device-toolbar"><button id="homeButton">⌂ Inicio</button><span>Interactúa con la pantalla táctil</span><button id="backButton">← Atrás</button></div>
+<div class="scenario-panel"><div class="scenario-heading"><span class="eyebrow">CONDICIONES DEL LABORATORIO</span><span class="tag">DEMO</span></div><div class="scenario-switches"><label><input id="pmfToggle" type="checkbox" checked><span>PMF protegido</span></label><label><input id="gpsToggle" type="checkbox"><span>GPS con fix</span></label><label><input id="sdToggle" type="checkbox" checked><span>SD insertada</span></label></div><p id="scenarioNote">Cambia PMF para comparar el efecto de una desautenticación simulada.</p></div>
+</section>
+<article class="learning-panel" aria-labelledby="lessonTitle"><div class="panel-label">03 <span>BITÁCORA TÉCNICA</span><span class="learn-icon">↗</span></div><div class="lesson-content"><div id="lessonPath" class="lesson-path">INTRODUCCIÓN / MARAUDER</div><div class="lesson-title-row"><h2 id="lessonTitle">Pequeño hardware.<br>Mucho por explorar.</h2><span class="mode-badge" id="lessonMode">GUÍA</span></div><p class="lesson-summary" id="lessonSummary"></p><section class="lesson-section"><h3><span>01</span> Definición técnica</h3><p id="lessonDefinition"></p></section><section class="lesson-section"><h3><span>02</span> Uso en auditoría</h3><p id="lessonAudit"></p></section><section class="lesson-section"><h3><span>03</span> En el dispositivo real</h3><ol id="lessonSteps"></ol></section><div class="interpretation"><span>↳</span><p id="lessonLimit"></p></div><div id="lessonSources" class="lesson-sources"></div><a class="setup-lesson-link" href="#configuration">Revisar conexión y configuración básica &rarr;</a></div><div class="lesson-action"><span id="actionHint">Elige una función para empezar.</span><button id="runButton" class="primary" disabled>▶ Simular</button></div></article>
+</section>
+<section class="telemetry" aria-label="Telemetría simulada"><div><span class="telemetry-icon">⌁</span><p>ESTADO<strong id="operationState">En espera</strong></p></div><div><p>TRAMAS RX <span>/ SIM</span><strong id="rxCount">0000</strong></p></div><div><p>TRAMAS TX <span>/ SIM</span><strong id="txCount">0000</strong></p></div><div><p>REGISTROS SD <span>/ SIM</span><strong id="sdCount">0</strong></p></div><div class="effect-cell"><p>OBSERVACIÓN<strong id="effectText">Laboratorio preparado. Selecciona un modo.</strong></p></div></section>
+<section class="console-panel" aria-labelledby="consoleTitle"><div class="console-header"><div><span class="terminal-icon">&gt;_</span><h2 id="consoleTitle">Consola de actividad</h2><span class="tag">DATOS SINTÉTICOS</span></div><div class="console-actions"><button id="autoButton" aria-pressed="true" aria-label="Pausar avance automático">Ⅱ Pausar</button><button id="stepButton">+ Paso</button><button id="exportButton">↓ Exportar</button><button id="clearButton">Limpiar</button></div></div><div class="terminal" id="terminalLog" role="log" aria-label="Registros simulados" aria-live="polite" aria-relevant="additions text" tabindex="0"></div><div class="console-bottom"><span><i class="status-dot"></i> <span id="consoleStatus">LISTO</span></span><span>Sin transmisión de radio · Sin conexión al dispositivo</span><button id="stopButton" class="stop-button" disabled>■ Detener</button></div></section>
+<section class="configuration" id="configuration" aria-labelledby="configurationTitle">
+  <div class="configuration-heading"><div><div class="eyebrow">PRIMEROS PASOS / EQUIPO REAL</div><h2 id="configurationTitle">Configura tu Marauder, paso a paso.</h2><p>Guía de referencia para v6.1 con firmware v1.19.1. Las rutas siguientes corresponden al dispositivo real; los botones de práctica abren escenarios ficticios del simulador.</p></div><a class="setup-back" href="#workspace">Volver al simulador &uarr;</a></div>
+  <div class="setup-grid">
+    <details class="setup-card" id="setup-wifi" open>
+      <summary><span class="setup-number">01</span><span>Conectar el Marauder a tu WiFi<small>SSID, contraseña y conexión a la LAN</small></span></summary>
+      <div class="setup-content">
+        <p>Los <strong>Scanners</strong> necesitan que el Marauder se conecte como cliente a la red autorizada. El USB proporciona alimentación y consola; no comparte automáticamente la conexión de tu PC.</p>
+        <ol><li>Detén cualquier operación activa tocando la pantalla.</li><li>Abre <strong>WiFi &rarr; Sniffers &rarr; Scan AP/STA</strong>.</li><li>Espera a que aparezca tu SSID y toca la pantalla para detener.</li><li>Entra en <strong>WiFi &rarr; General &rarr; Join WiFi</strong>.</li><li>Selecciona tu red e introduce su contraseña en el teclado del dispositivo.</li><li>Espera <strong>Connected!</strong> y comprueba IP, Gateway y Netmask.</li></ol>
+        <p class="setup-example">Ejemplo de una conexión válida: IP <code>192.168.1.50</code>, gateway <code>192.168.1.1</code> y máscara <code>255.255.255.0</code>. Tu red puede usar otros valores.</p>
+        <p><strong>Para reconectar:</strong> utiliza <strong>WiFi &rarr; General &rarr; Join Saved WiFi</strong> si ya guardaste un perfil. <strong>Manage Saved WiFi</strong> administra los perfiles disponibles.</p>
+        <div class="setup-tip"><strong>No son lo mismo:</strong> Select APs marca objetivos; Add SSIDs crea una lista de nombres para anuncios; Start AP crea un punto de acceso. Para unirte a tu router se usa <strong>Join WiFi</strong>.</div>
+        <details class="setup-cli"><summary>Equivalente por consola USB</summary><p>Primero ejecuta <code>scanall</code>. Espera unos segundos y después:</p><pre><code>stopscan
+list -a
+join -a 2 -p "CLAVE_DE_TU_WIFI"</code></pre><p><code>2</code> es un ejemplo: reemplázalo por el índice de tu SSID en <code>list -a</code>. Escribe la contraseña directamente en tu terminal; no la introduzcas en este HTML. Para un perfil ya guardado: <code>join -s</code>.</p></details>
+        <div class="setup-practice"><button class="secondary-guide" data-guide-feature="scanall">Practicar descubrimiento</button><button class="secondary-guide" data-guide-feature="join">Practicar Join WiFi</button></div>
+      </div>
+    </details>
+    <details class="setup-card" id="setup-zero">
+      <summary><span class="setup-number">02</span><span>El scanner muestra 0.0.0.0<small>Comprobar IP local, DHCP y conexión</small></span></summary>
+      <div class="setup-content">
+        <p>En estos scanners, la línea <strong>Local</strong> representa la IP del Marauder. <code>0.0.0.0</code> indica que el modo no tiene una IP local válida cargada; suele aparecer antes de completar la conexión WiFi.</p>
+        <ol><li>Sal del scanner y realiza <strong>Join WiFi</strong>.</li><li>Revisa la contraseña, disponibilidad de la red y cobertura.</li><li>Comprueba que el router haya entregado una dirección mediante DHCP y que aparezcan IP, gateway y máscara válidos.</li><li>En v6.1 utiliza una red compatible de <strong>2,4 GHz</strong>; una red exclusiva de 5 GHz no sirve para esta radio.</li><li>Después de usar modos de radio que hayan desconectado la estación, vuelve a conectar antes de los scanners.</li></ol>
+        <div class="setup-tip">Si tiene una IP válida pero faltan resultados, revisa aislamiento de clientes, VLAN y filtros. Un equipo que no responde a ICMP puede seguir activo.</div>
+        <p>No debes sustituir <code>0.0.0.0</code> por una IP arbitraria en esa pantalla: primero resuelve la conexión del propio Marauder.</p>
+        <button class="secondary-guide" data-guide-feature="join">Ver Join WiFi en el simulador</button>
+      </div>
+    </details>
+    <details class="setup-card" id="setup-scanners">
+      <summary><span class="setup-number">03</span><span>Usar Ping, ARP y scanners de servicios<small>Qué red recorren y qué comprueba cada uno</small></span></summary>
+      <div class="setup-content">
+        <p>Tras conectar con Join WiFi, abre <strong>WiFi &rarr; Scanners</strong>. El rango se deriva de la IP y máscara de la conexión. Por ejemplo, <code>192.168.1.50</code> con máscara <code>255.255.255.0</code> pertenece a <code>192.168.1.0/24</code>.</p>
+        <div class="setup-table-wrap"><table><thead><tr><th>Scanner</th><th>Qué comprueba</th></tr></thead><tbody><tr><td>Ping Scan</td><td>Respuestas ICMP de hosts del rango local.</td></tr><tr><td>ARP Scan</td><td>Vecinos IPv4 del mismo enlace; no atraviesa routers.</td></tr><tr><td>SSH / Telnet</td><td>Puertos TCP 22 / 23.</td></tr><tr><td>HTTP / HTTPS</td><td>Puertos TCP 80 / 443.</td></tr><tr><td>SMTP / DNS / RDP</td><td>Puertos TCP 25 / 53 / 3389 de esos modos. DNS Scan no equivale a comprobar DNS por UDP.</td></tr></tbody></table></div>
+        <p>Los scanners de servicios buscan el puerto habitual en la subred local; no hacen una auditoría completa de SSH, HTTP o TLS. Un puerto abierto no confirma el servicio exacto ni una vulnerabilidad.</p>
+        <details class="setup-cli"><summary>Ejemplos CLI de servicio</summary><pre><code>portscan -s ssh
+portscan -s http
+portscan -s https</code></pre><p>Ejecuta <strong>uno cada vez</strong> y detén el anterior con <code>stopscan</code>. No necesitas un Ping Scan previo para esos barridos de servicio.</p></details>
+        <div class="setup-practice"><button class="secondary-guide" data-guide-feature="ping">Practicar Ping Scan</button><button class="secondary-guide" data-guide-feature="arp">Practicar ARP Scan</button></div>
+      </div>
+    </details>
+    <details class="setup-card" id="setup-target">
+      <summary><span class="setup-number">04</span><span>Elegir una IP para Port Scan All<small>Índices de AP e índices de IP son distintos</small></span></summary>
+      <div class="setup-content">
+        <ol><li>Conecta el equipo con <strong>Join WiFi</strong>.</li><li>Ejecuta <strong>Ping Scan</strong> o <strong>ARP Scan</strong> en la red autorizada y detén el modo al terminar.</li><li>Abre <strong>WiFi &rarr; Scanners &rarr; Port Scan All</strong>.</li><li>Selecciona la IP descubierta en la lista que aparece.</li></ol>
+        <details class="setup-cli"><summary>Equivalente por consola</summary><p>Tras un <code>pingscan</code> o <code>arpscan</code>:</p><pre><code>stopscan
+list -i
+portscan -a -t 0</code></pre><p><code>0</code> es el índice del host en <code>list -i</code>. El modo recorre puertos de ese host. La lista puede cambiar tras otro descubrimiento: vuelve a comprobarla.</p></details>
+        <div class="setup-table-wrap"><table><thead><tr><th>Lista</th><th>Qué contiene</th></tr></thead><tbody><tr><td><code>list -a</code></td><td>AP descubiertos. Su índice se utiliza en <code>join -a</code>.</td></tr><tr><td><code>list -i</code></td><td>IP descubiertas. Su índice se utiliza en <code>portscan -a -t</code>.</td></tr></tbody></table></div>
+        <div class="setup-tip"><strong>Importante en v1.19.1:</strong> <code>-t</code> recibe un índice, no una IP literal. <code>portscan -s http</code> y <code>portscan -a -t 0</code> son flujos separados; no combines <code>-t</code> con <code>-s</code>. Este CLI no ofrece esos parámetros para indicar un CIDR arbitrario.</div>
+        <button class="secondary-guide" data-guide-feature="ports">Practicar Port Scan All</button>
+      </div>
+    </details>
+    <details class="setup-card" id="setup-storage">
+      <summary><span class="setup-number">05</span><span>Preparar microSD y GPS<small>Conservar registros y evitar coordenadas inválidas</small></span></summary>
+      <div class="setup-content">
+        <p><strong>microSD:</strong> comprueba que <code>info</code> indique <strong>SD Card: Connected</strong>. Detén las capturas antes de retirar la tarjeta para cerrar sus archivos y conserva copias de los registros importantes.</p>
+        <p><strong>GPS:</strong> v6.1 necesita un receptor compatible instalado. Abre <strong>GPS &rarr; GPS Data</strong> y revisa <strong>Fix</strong> y <strong>Sats</strong>. En algunas compilaciones GPS Data se encuentra en Device. Haz la comprobación con cielo abierto.</p>
+        <div class="setup-tip"><code>ANTENNA OK</code> no equivale a un fix. Recibir sentencias NMEA tampoco demuestra que las coordenadas sean válidas: revisa el estado de solución.</div>
+        <p><strong>Wardrive:</strong> su ruta documentada es <strong>WiFi &rarr; Sniffers &rarr; Wardrive</strong>. Para conservar observaciones geolocalizadas necesita SD y fix válido. La posición corresponde al receptor cuando observa la red, no a una ubicación demostrada del AP.</p>
+        <div class="setup-practice"><button class="secondary-guide" data-guide-feature="gpsdata">Practicar estado GPS</button><button class="secondary-guide" data-guide-feature="wardrive">Practicar Wardrive</button></div>
+      </div>
+    </details>
+    <details class="setup-card" id="setup-usb">
+      <summary><span class="setup-number">06</span><span>Consola USB y comprobación inicial<small>Puerto serie, identificación y parada de operaciones</small></span></summary>
+      <div class="setup-content">
+        <ol><li>Enciende el dispositivo y usa un cable USB de datos.</li><li>Identifica su puerto actual en Windows. Tu referencia previa es CH340 en COM5, pero el número puede cambiar.</li><li>Abre un único terminal serie a <strong>115200 baudios, 8N1</strong>.</li><li>Consulta <code>info</code> para identificar hardware y firmware, y <code>help</code> para ver los comandos de esa compilación.</li></ol>
+        <p>Si aparece <strong>Acceso denegado</strong>, comprueba si otro monitor serie mantiene abierto el puerto. También puede tratarse de una restricción de permisos; el error por sí solo no demuestra que la placa esté averiada.</p>
+        <p><code>stopscan</code> detiene una operación. Evita <code>stopscan -f</code> si deseas mantener la conexión WiFi: esa opción fuerza la desconexión.</p>
+        <p>La contraseña WiFi y los perfiles guardados son sensibles. Introdúcelos en tu dispositivo o terminal, no en los campos de este simulador.</p>
+        <button class="secondary-guide" data-guide-feature="info">Consultar identificación simulada</button>
+      </div>
+    </details>
+  </div>
+  <aside class="setup-checklist" aria-labelledby="setupChecklistTitle"><div><h3 id="setupChecklistTitle">Antes de iniciar un scanner</h3><p>Checklist manual de tu equipo real. No lee la placa ni se guarda al cerrar la página.</p></div><div class="setup-checks"><label><input type="checkbox"> Red autorizada y alcance identificados</label><label><input type="checkbox"> Join WiFi completado</label><label><input type="checkbox"> IP y máscara válidas</label><label><input type="checkbox"> Objetivo y tipo de scanner comprobados</label></div></aside>
+  <p class="setup-sources">Referencias: <a href="https://github.com/justcallmekoko/ESP32Marauder/wiki/join" target="_blank" rel="noopener noreferrer">Join WiFi</a><a href="https://github.com/justcallmekoko/ESP32Marauder/wiki/Ping-Scan" target="_blank" rel="noopener noreferrer">Ping Scan</a><a href="https://github.com/justcallmekoko/ESP32Marauder/blob/v1.19.1/esp32_marauder/CommandLine.cpp#L1617" target="_blank" rel="noopener noreferrer">CLI v1.19.1</a></p>
+</section>
+<div class="learning-note"><span>ⓘ</span><p>Las MAC, redes, paquetes y coordenadas son ficticios. Los resultados ilustran mecanismos: una captura o una alerta requiere validación en una auditoría real autorizada.</p><button id="referenceBottom">Ver alcance y fuentes ↗</button></div>
+</div>
+<section id="gi-nav" class="gi-panel-wrap gi-hidden" role="tabpanel" aria-label="Navegar firmware"></section>
+<section id="gi-guide" class="gi-panel-wrap gi-hidden" role="tabpanel" aria-label="Guía completa"></section>
+</main><footer><span class="footer-brand">MARAUDER <b>/ LAB</b></span><span>Inspirado en ESP32 Marauder de justcallmekoko</span><span>HECHO PARA ENTENDER LA SEÑAL <i>+</i></span></footer>
+<dialog id="infoDialog"><div class="dialog-heading"><h2 id="dialogTitle">Hardware</h2><button id="dialogClose" aria-label="Cerrar">×</button></div><div id="dialogBody"></div></dialog><div id="toast" role="status" hidden></div>
+<noscript><p class="noscript">Activa JavaScript para utilizar el simulador local.</p></noscript>
+</body></html>
